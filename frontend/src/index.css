@@ -1,0 +1,41 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+
+
+/* ✅ Tablets & Small Devices: sidebar overlays content */
+@media (max-width: 992px) {
+  .offcanvas {
+    width: 250px !important;
+    transform: translateX(-100%) !important;
+    transition: transform 0.3s ease;
+    z-index: 1500 !important;
+  }
+
+  /* When open, sidebar slides in */
+  .offcanvas.show {
+    transform: translateX(0) !important;
+  }
+
+  /* Overlay visible on smaller screens */
+  .overlay {
+    display: block !important;
+  }
+
+  /* Content stays fixed (no margin shift) */
+  main {
+    margin-left: 0 !important;
+  }
+}
+
