@@ -42,7 +42,8 @@ INSTALLED_APPS = [
     'corsheaders',
     'rest_framework_simplejwt',
     #created apps
-    'RegisterAdmin'
+    'RegisterAdmin',
+    'purchase',
 ]
 
 MIDDLEWARE = [
