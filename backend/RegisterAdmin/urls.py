@@ -1,6 +1,8 @@
 # users/urls.py
 from django.urls import path
 from .views import  AdminRegisterView, LoginView, hello_world, MeView #UserRegisterView
+from .views import CustomTokenObtainPairView
+from rest_framework_simplejwt.views import TokenRefreshView
 
 urlpatterns = [
     path('helloworld/',hello_world,name='helloworld'),

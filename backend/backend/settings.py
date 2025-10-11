@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     #created apps
     'RegisterAdmin',
     'purchase',
+    'supplier',
 ]
 
 MIDDLEWARE = [

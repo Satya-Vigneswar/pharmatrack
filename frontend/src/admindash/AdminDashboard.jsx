@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import axios, { isAxiosError } from "axios";
 import { Routes, Route, Link, useNavigate } from "react-router-dom";
 import Dashboard from "./Dashboard";
 import Categories from "./Categories";
@@ -7,6 +7,10 @@ import Purchase from "./Purchace/Purchase";
 import AddPurchase from "./Purchace/AddPurchase";
 import Products from "./Products/Products";
 import AddProduct from "./Products/AddProduct";
+import Sales from "./Sale/Sales";
+import AddSales from "./Sale/AddSale";
+import Supplier from "./Supplier/Supplier";
+import AddSupplier from "./Supplier/AddSupplier";
 import { NavLink } from "react-router-dom";
 
 export default function AdminDashboard() {
@@ -15,6 +19,8 @@ export default function AdminDashboard() {
   const [isOpen, setIsOpen] = useState(true);//sidebar toggle
   const [openPurchase, setOpenPurchase] = useState(false);
   const [openProduct,setOpenProduct] = useState(false);
+  const [openSales,setOpenSales] = useState(false);
+  const [openSupplier,setOpenSupplier] = useState(false);
 
   // <h1>Welcome Admin Dashboard</h1>
   // {user && <p>Logged in as: {user.email}</p>}
@@ -77,32 +83,6 @@ export default function AdminDashboard() {
           }}
         >
 
-          {/* <div className="offcanvas-header">
-            <h5 className="offcanvas-title" id="offcanvasLabel">Menu</h5>
-          </div>
-          <div className="offcanvas-body">
-            <ul className="list-unstyled text-decoration-none">
-              <li><Link to="/admin/dashboard" className="text-decoration-none d-block py-2">Dashboard</Link></li>
-              <li><Link to="/admin/dashboard/categories" className="text-decoration-none d-block py-2">Categories</Link></li>
-              <li>
-                <label for="purchase-select">Purchase:</label>
-                  <select className="py-2" id="purchase-select" onChange={handlepurchase}>
-                      <option value="">Select option</option>
-                      <option value="/admin/dashboard/purchase">Purchase</option>
-                      <option value="/admin/dashboard/addpurchase">Add Purchase</option>
-                  </select>
-              </li><br/>
-              <li>
-                <label for="product-select">Products:</label>
-                 <select className="py-2" id="product-selcet" onChange={handleproduct}>
-                    <option value="">Select option</option>
-                    <option value="/admin/dashboard/products">Products</option>
-                    <option value="/admin/dashboard/addproduct">Add Product</option>
-                 </select>
-              </li>
-            </ul>
-          </div> */}
-
           <div className="offcanvas-header bg-light border-bottom pt-3">
             <h5 className="offcanvas-title fw-bold text-primary" id="offcanvasLabel">
               Main
@@ -136,18 +116,7 @@ export default function AdminDashboard() {
                   <i className="bi bi-tags me-2"></i> Categories
                 </NavLink>
               </li>
-              {/* <li className="mb-2">
-                <NavLink
-                  to="/admin/dashboard/categories"
-                  className={({ isActive }) =>
-                    `nav-item d-block py-2 px-3 rounded text-decoration-none fw-semibold ${isActive ? "bg-primary text-white" : "text-dark"
-                    }`
-                  }
-                >
-                  <i className="bi bi-tags me-2"></i> Categories
-                </NavLink>
-              </li> */}
-
+    
               <li className="mb-3">
                 <div className="nav-item p-2 fw-semibold text-dark d-flex align-items-center cursor-pointer" onClick={() => setOpenPurchase(!openPurchase)} style={{ cursor: "pointer" }}>
                   <i className="bi bi-cart4 me-2"></i> Purchase <i className={`bi ms-auto ${openPurchase ? "bi-chevron-up" : "bi-chevron-down"}`}></i>
@@ -172,6 +141,34 @@ export default function AdminDashboard() {
                     className={({ isActive})=>`nav-item rounded text-decoration-none text-dark d-block ps-1 py-1 mb-1 ${isActive? "bg-primary text-white" :"text-dark"}`}>Products</NavLink></li>
                     <li><NavLink to="/admin/dashboard/addproduct" 
                     className={({ isActive})=>`nav-item rounded text-decoration-none text-dark d-block ps-1 py-1 ${isActive? "bg-primary text-white" :"text-dark"}`}>Add Products</NavLink></li>
+                  </ul>
+                )}
+              </li>
+
+              <li className="mb-3">
+                <div className="nav-item p-2 fw-semibold text-dark d-flex align-items-center cursor-pointer" onClick={()=>setOpenSales(!openSales)} style={{cursor:"pointer"}}>
+                  <i className="bi bi-basket me-2"></i>Sales <i className={`bi ms-auto ${openSales? "bi-chevron-up":"bi-chevron-down"}`}></i>
+                </div>
+                {openSales &&(
+                  <ul className="list-unstyled ms-4 mt-2">
+                    <li><NavLink to="/admin/dashboard/sales"
+                    className={({isActive})=>`nav-item d-block rounded text-decoration-none text-dark ps-1 py-1 mb-1 ${isActive?"bg-primary text-white":"text-dark"}`}>Sales</NavLink></li>
+                    <li><NavLink to="/admin/dashboard/addsales"
+                    className={({isActive})=>`nav-item d-block rounded text-decoration-none text-dark ps-1 py-1 ${isActive?"bg-primary text-white":"text-dark"}`}>Add Sales</NavLink></li>
+                  </ul>
+                )}
+              </li>
+              
+              <li className="mb-3">
+                <div className="nav-item p-2 fw-semibold text-dark d-flex align-items-center cursor-pointer" onClick={()=>setOpenSupplier(!openSupplier)} style={{cursor:"pointer"}}>
+                  <i className="bi bi-truck me-1"></i>Supplier<i className={`bi ms-auto ${openSupplier?"bi-chevron-up":"bi-chevron-down"}`}></i>
+                </div>
+                {openSupplier &&(
+                  <ul className="list-unstyled ms-4 mt-2">
+                    <li><NavLink to="/admin/dashboard/supplier"
+                    className={({isActive})=>`nav-item d-block rounded text-decoration-none text-dark ps-1 py-1 mb-1 ${isActive?"bg-primary text-white":"text-dark"}`}>Supplier</NavLink></li>
+                    <li><NavLink to="/admin/dashboard/addsupplier"
+                    className={({isActive})=>`nav-item d-block rounded text-decoration-none text-dark ps-1 py-1 ${isActive?"bg-primary text-white":"text-dark"}`}>Add Supplier</NavLink></li>
                   </ul>
                 )}
               </li>
@@ -217,6 +214,10 @@ export default function AdminDashboard() {
           <Route path="addpurchase" element={<AddPurchase />} />
           <Route path="products" element={<Products />} />
           <Route path="addproduct" element={<AddProduct />} />
+          <Route path="sales" element={<Sales/>} />
+          <Route path="addsales" element={<AddSales/>}/>
+          <Route path="supplier" element={<Supplier/>}/>
+          <Route path="addsupplier" element={<AddSupplier/>}/>
         </Routes>
       </main>
     </div>

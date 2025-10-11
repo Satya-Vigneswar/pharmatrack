@@ -6,3 +6,15 @@ class Category(models.Model):
 
     def __str__(self):
         return f"{self.category}"
+
+class AddPurchase(models.Model):
+    medicineName = models.CharField(max_length=100)
+    category = models.CharField(max_length=100)
+    supplier = models.ForeignKey('supplier.Supplier',on_delete=models.CASCADE,related_name='purchases')
+    costPrice = models.IntegerField(blank=False)
+    quantity = models.IntegerField(blank=False)
+    expiryDate = models.DateField(auto_now_add=True)
+    medicineImage = models.ImageField(upload_to="images/",null=True,blank=True)
+
+    def __str__(self):
+        return f"{self.medicineName}"
