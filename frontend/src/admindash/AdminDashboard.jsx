@@ -35,19 +35,18 @@ export default function AdminDashboard() {
     navigate('/admin/login/');
   }
 
-  const handlepurchase = (e) => {
-    const value = e.target.value;
-    if (value) {
-      navigate(value);
-    }
-  }
-
-  const handleproduct = (e) => {
-    const value = e.target.value;
-    if (value) {
-      navigate(value);
-    }
-  }
+  // const handlepurchase = (e) => {
+  //   const value = e.target.value;
+  //   if (value) {
+  //     navigate(value);
+  //   }
+  // }
+  // const handleproduct = (e) => {
+  //   const value = e.target.value;
+  //   if (value) {
+  //     navigate(value);
+  //   }
+  // }
 
   return (
     <div>

@@ -5,7 +5,7 @@ from django.db import models
 class Supplier(models.Model):
     name = models.CharField(max_length=100)
     email = models.EmailField(max_length=100)
-    phone = models.IntegerField(max_length=10)
+    phone = models.IntegerField(null=False)
     company = models.CharField(max_length=100)
     address = models.CharField(max_length=200)
     product = models.CharField(max_length=100)

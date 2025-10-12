@@ -6,10 +6,11 @@ class Category(models.Model):
 
     def __str__(self):
         return f"{self.category}"
-
-class AddPurchase(models.Model):
+ 
+class AddPurchase(models.Model): 
     medicineName = models.CharField(max_length=100)
-    category = models.CharField(max_length=100)
+    category = models.ForeignKey('purchase.Category', on_delete=models.CASCADE, related_name='purchases')
+    # category = models.CharField(max_length=100)
     supplier = models.ForeignKey('supplier.Supplier',on_delete=models.CASCADE,related_name='purchases')
     costPrice = models.IntegerField(blank=False)
     quantity = models.IntegerField(blank=False)

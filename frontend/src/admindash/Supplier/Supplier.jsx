@@ -17,10 +17,10 @@ export default function Supplier() {
         const data = await res.json();
         setSuppliers(data);
       }catch(err){
-        console.log("error fetching Suppliers:",err)
+        console.log("error fetching Suppliers:",err);
       }
     }
-    
+        
     return (
         <div style={{ padding: 20 }}>
             <nav className="navbar px-3 mb-2 flex flex-wrap items-center justify-between gap-2 ps-0">
@@ -51,7 +51,7 @@ export default function Supplier() {
                                 <td colSpan={7}>No suppliers</td>
                             </tr>
                         ) : (
-                            suppliers.map((s,i)=>(
+                            suppliers.map((s,i)=>(  
                                 <tr key={s.id}>
                                    <td>{s.product}</td>
                                    <td>{s.name}</td>
