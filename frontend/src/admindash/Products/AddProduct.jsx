@@ -22,7 +22,7 @@ async function fetchPurchases(){
 
 async function handleSubmit(e){
    e.preventDefault();
-   try{
+   try{ 
      const res = await fetch(`${API_BASE}/product/product/`,{
       method:'POST',
       headers:{"content-type":"application/json"},

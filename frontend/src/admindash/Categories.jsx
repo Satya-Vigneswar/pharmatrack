@@ -127,7 +127,7 @@ export default function Categories() {
         <tbody>
           {categories.length === 0 ? (
             <tr>
-              <td colSpan={3}>No Categories</td>
+              <td colSpan={4}>No Categories</td>
             </tr>
           ) : (
             categories.map((c, i) => (

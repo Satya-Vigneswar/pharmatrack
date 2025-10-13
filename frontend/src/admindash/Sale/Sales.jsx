@@ -1,7 +1,63 @@
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom"
+
 export default function Sales(){
+const [sales,setSales] = useState([]);
+const Navigate = useNavigate();
+const API_BASE = 'http://localhost:8000';
+
+useEffect(()=>{
+   fetchSales();
+},[])
+
+async function fetchSales(){
+    try{
+      const res = await fetch(`${API_BASE}/sales/sales/`);
+      const data = await res.json();
+      setSales(data);
+    }catch(err){
+      console.log('error fetching sales',err);
+    }
+}
+
     return(
-        <div>
-            <h4>Sales</h4>
+        <div style={{padding:20}}>
+            <nav className="navbar">
+              <h4 className="fw-semibold">Sales</h4> 
+              <button onClick={()=>Navigate('/admin/dashboard/addsales')} className="btn btn-success px-4 py-2 fw-medium">+ Add Sale</button>
+            </nav>
+            <p>Dashboard / Sales</p>
+
+            <div>
+                <table className="table table-success table-striped">
+                    <thead>
+                        <tr>
+                            <td>Medicine Name</td>
+                            <td>Quantity</td>
+                            <td>Total Price</td>
+                            <td>Date</td>
+                            <td>Actions</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                          {sales.length === 0?(
+                            <tr>
+                                <td colSpan={5}>No Sales</td>
+                            </tr>
+                          ):(
+                            sales.map((s,i)=>(
+                                <tr key={s.id}>
+                                    <td>{s.product_name}</td>
+                                    <td>{s.quantity}</td>
+                                    <td>{s.TotalPrice}</td>
+                                    <td>{s.created_at}</td>
+                                    <td>Actions</td>
+                                </tr>
+                            ))
+                          )}
+                    </tbody>
+                </table>
+            </div>
         </div>
     )
 }

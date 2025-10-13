@@ -10,3 +10,4 @@ class ProductSerializer(serializers.ModelSerializer):
    class Meta:
         model = AddProduct
         fields = ('id','product','product_details','product_name','category','sellingPrice','margin','description')
+ 

@@ -8,5 +8,5 @@ class AddProduct(models.Model):
     margin = models.IntegerField(default=0)
     description = models.TextField()
 
-    def __str__(self):
+    def __str__(self): 
         return f"{self.product}"
