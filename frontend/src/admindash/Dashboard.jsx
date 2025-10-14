@@ -6,8 +6,11 @@ export default function Dashboard() {
   const API_BASE = `http://127.0.0.1:8000`;
 
   useEffect(() => {
-    fetchUsers();
-  },[])
+    const getUser = async () => {
+        await fetchUsers();
+    };
+    getUser();
+}, [])
 
   async function fetchUsers() {
     try {

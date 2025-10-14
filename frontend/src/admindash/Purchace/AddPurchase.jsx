@@ -41,27 +41,6 @@ useEffect(()=>{
     setImage(e.target.files[0]);
   };
 
-   {/* actual handle submit */}
-   // async function handleSubmit(e) {
-   //    e.preventDefault();
-   //    try {
-   //       const res = await fetch(`${API_BASE}/purchase/purchase/`, {
-   //          method: "POST",
-   //          headers: { "content-type": "application/json" },
-   //          body: JSON.stringify(form),
-   //       })
-   //       if (res.ok) {
-   //          setForm({ medicineName: "", category: "", supplier: "", costPrice: "", quantity: "", expiryDate: "", medicineImage: "" })
-   //          Navigate("/admin/dashboard/purchase")
-   //       } else {
-   //          alert("Failed to add");
-   //       }
-   //    } catch (err) {
-   //       console.log(err);
-   //       alert("Error adding purchase");
-   //    }
-   // }
-
    const handleSubmit = async (e) => {
     e.preventDefault();
 
