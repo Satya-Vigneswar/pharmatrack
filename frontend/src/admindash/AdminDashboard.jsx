@@ -1,6 +1,5 @@
-import { useEffect, useState } from "react";
-import axios, { isAxiosError } from "axios";
-import { Routes, Route, Link, useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { Routes, Route, useNavigate } from "react-router-dom";
 import Dashboard from "./Dashboard";
 import Categories from "./Categories";
 import Purchase from "./Purchace/Purchase";
@@ -14,7 +13,7 @@ import AddSupplier from "./Supplier/AddSupplier";
 import { NavLink } from "react-router-dom";
 
 export default function AdminDashboard() {
-  const [user, setUser] = useState(null);
+  // const [user, setUser] = useState(null);
   const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(true);//sidebar toggle
   const [openPurchase, setOpenPurchase] = useState(false);
@@ -53,11 +52,11 @@ export default function AdminDashboard() {
       <nav className="navbar bg-body-tertiary fixed-top p-3 border-bottom" style={{ zIndex: 2000 }}>
         <div className="d-flex align-items-center">
           {/* <h5 className="m-0 me-3">PHARMACY</h5> */}
-          <img src="/images/navlogo.png" style={{ width: "185px", height: "35px" }} className="p-1"></img>
+          <img src="/images/navlogo.png" alt="pharma-logo" style={{ width: "185px", height: "35px" }} className="p-1"></img>
           <button onClick={toggleSidebar} className="btn btn-sm btn-outline-secondary">☰</button>
         </div>
         <div className="ms-auto d-flex align-items-center gap-2">
-          <a href="#"><i className="fa-solid fa-bell"></i></a>
+          {/* <a href="#"><i className="fa-solid fa-bell"></i></a> */}
           <button onClick={handlelogout} className="btn btn-sm btn-outline-danger">Logout</button>
         </div>
       </nav>

@@ -7,7 +7,7 @@ export default function Dashboard() {
 
   useEffect(() => {
     fetchUsers();
-  }, [])
+  },[])
 
   async function fetchUsers() {
     try {
@@ -130,7 +130,7 @@ export default function Dashboard() {
       <section className="row gx-3 gy-3 p-3">
         <div className="col-12 col-sm-6 col-lg-3 bg-white shadow p-3" style={{ height: "155px" }}>
           <div className="d-flex align-items-center justify-content-between">
-            <img src="/images/money.jpg" style={{ width: "55px", height: "60px" }} />
+            <img src="/images/money.jpg" alt="sales logo" style={{ width: "55px", height: "60px" }} />
             <h4>$0</h4>
           </div>
           <h5 className="mt-4">Total's Sales</h5>
@@ -138,7 +138,7 @@ export default function Dashboard() {
 
         <div className="col-12 col-sm-6 col-lg-3 bg-white shadow p-3 pt-0" style={{ height: "155px" }}>
           <div className="d-flex align-items-center justify-content-between">
-            <img src="/images/windows.png" style={{ width: "85px", height: "90px" }} />
+            <img src="/images/windows.png" alt="category logo" style={{ width: "85px", height: "90px" }} />
             <h4>0</h4>
           </div>
           <h5 className="mt-2">Available Categories</h5>
@@ -146,7 +146,7 @@ export default function Dashboard() {
 
         <div className="col-12 col-sm-6 col-lg-3 bg-white shadow p-3" style={{ height: "155px" }}>
           <div className="d-flex align-items-center justify-content-between">
-            <img src="/images/folder.png" style={{ width: "65px", height: "70px" }} />
+            <img src="/images/folder.png" alt="medicine logo" style={{ width: "65px", height: "70px" }} />
             <h4>0</h4>
           </div>
           <h5 className="mt-2">Expired Medicines</h5>
@@ -154,7 +154,7 @@ export default function Dashboard() {
 
         <div className="col-12 col-sm-6 col-lg-3 bg-white shadow p-3" style={{ height: "155px" }}>
           <div className="d-flex align-items-center justify-content-between">
-            <img src="/images/user.png" style={{ width: "65px", height: "70px" }} />
+            <img src="/images/user.png" alt="user logo" style={{ width: "65px", height: "70px" }} />
             <h4>0</h4>
           </div>
           <h5 className="mt-2">System Users</h5>

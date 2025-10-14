@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react"
-import { Routes,Route,useNavigate, NavLink } from "react-router-dom"
-import Dashboard from "../Dashboard";
-import AddSupplier from "./AddSupplier";
+import { useNavigate} from "react-router-dom"
 export default function Supplier() {
     const [suppliers,setSuppliers] = useState([]);
     const navigate = useNavigate();

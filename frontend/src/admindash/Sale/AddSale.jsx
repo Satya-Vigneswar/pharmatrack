@@ -1,66 +1,66 @@
-import { useState,useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 export default function AddSales() {
     const [form, setForm] = useState({ product: "", quantity: "" });
-    const [TotalPrice,setTotalPrice] = useState('');
+    const [TotalPrice, setTotalPrice] = useState('');
     const [products, setProducts] = useState([]);
     const [sellingPrice, setSellingPrice] = useState(0);
     const API_BASE = 'http://localhost:8000';
     const Navigate = useNavigate();
 
-useEffect(()=>{
-    fetchProducts();
-},[])
+    useEffect(() => {
+        fetchProducts();
+    }, [])
 
-async function fetchProducts(){
-    try{
-       const res = await fetch(`${API_BASE}/product/product/`);
-       const data = await res.json();
-       setProducts(data);
-    }catch(err){
-       console.log("error fetching products",err);
+    async function fetchProducts() {
+        try {
+            const res = await fetch(`${API_BASE}/product/product/`);
+            const data = await res.json();
+            setProducts(data);
+        } catch (err) {
+            console.log("error fetching products", err);
+        }
     }
-}
 
-function handleChange(e) {
-    const { id, value } = e.target;
-    setForm({ ...form, [id]: value });
+    function handleChange(e) {
+        const { id, value } = e.target;
+        setForm({ ...form, [id]: value });
 
-    if (id === "product") {
-        const selectedProduct = products.find(p => p.id === parseInt(value));
-        setSellingPrice(selectedProduct ? selectedProduct.sellingPrice : 0);
+        if (id === "product") {
+            const selectedProduct = products.find(p => p.id === parseInt(value));
+            setSellingPrice(selectedProduct ? selectedProduct.sellingPrice : 0);
+        }
+        if (id === "quantity") {
+            setTotalPrice(sellingPrice * value);
+        }
     }
-    if (id === "quantity") {
-        setTotalPrice(sellingPrice * value);
-    }
-}
 
-async function handleSubmit(e){
-    e.preventDefault();
-    const total = sellingPrice * form.quantity;
-    const payload = {
-        ...form,
-        TotalPrice: total
+    async function handleSubmit(e) {
+        e.preventDefault();
+        const total = sellingPrice * form.quantity;
+        const payload = {
+            ...form,
+            TotalPrice: total
+        };
+        try {
+            const res = await fetch(`${API_BASE}/sales/sales/`, {
+                method: 'POST',
+                headers: { "content-type": "application/json" },
+                body: JSON.stringify(payload),
+            });
+            if (res.ok) {
+                setForm({ product: "", quantity: "" });
+                alert("sale added!");
+                Navigate('/admin/dashboard/sales');
+            } else {
+                alert("Failed to add");
+            }
+        } catch (err) {
+            console.log(err);
+            alert("Error adding sale");
+        }
     };
-    try{
-      const res = await fetch(`${API_BASE}/sales/sales/`,{
-        method:'POST',
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      if(res.ok){
-        setForm({product:"",quantity:""});
-        alert("sale added!");
-        Navigate('/admin/dashboard/sales');
-      }else{
-        alert("Failed to add");
-      }
-    }catch(err){
-      console.log(err);
-      alert("Error adding sale");
-    }
-};
 
     return (
         <div style={{ padding: 20 }}>
@@ -73,12 +73,12 @@ async function handleSubmit(e){
                         <div className="col-12 col-md-12">
                             <label htmlFor="product" className="form-label text-white">Product</label>
                             {/* <input htmlFor="product" className="form-control" type="text" value={form.product} onChange={handleChange} required /> */}
-                            <select  id="product" className="form-control" type="text" value={form.product} onChange={handleChange} required>
+                            <select id="product" className="form-control" type="text" value={form.product} onChange={handleChange} required>
                                 <option value="">Select an option</option>
-                                {products.length === 0?(
+                                {products.length === 0 ? (
                                     <option>No products</option>
-                                ):(
-                                    products.map((p)=>(
+                                ) : (
+                                    products.map((p) => (
                                         <option key={p.id} value={p.id}>
                                             {p.product_name}
                                         </option>
