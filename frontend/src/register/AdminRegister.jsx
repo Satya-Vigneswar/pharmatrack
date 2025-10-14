@@ -5,13 +5,16 @@ import { useNavigate } from "react-router-dom";
 export default function AdminRegister() {
   const [form, setForm] = useState({ username: "", email: "", password: "", confirm_password: "" });
   const navigate = useNavigate();
+  // const API_BASE = 'http://127.0.0.1:8000';
+  const API_BASE = 'https://pharmatrack-1-ys8a.onrender.com/';
+  
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post("http://localhost:8000/RegisterAdmin/register/admin/", form);
+      await axios.post(`${API_BASE}/RegisterAdmin/register/admin/`, form);
       alert("Admin registered successfully!");
       navigate("/admin/login");
     // } catch (err) {

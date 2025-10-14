@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 export default function AddSupplier() {
-    const API_BASE = "http://localhost:8000";
+    // const API_BASE = "http://localhost:8000";
+    const API_BASE = 'https://pharmatrack-1-ys8a.onrender.com/';
     const [form,setForm] = useState({name:"",email:"",phone:"",company:"",address:"",product:"",comment:""})
     const navigate = useNavigate();
 
