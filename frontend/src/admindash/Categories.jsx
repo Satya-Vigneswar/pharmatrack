@@ -6,7 +6,7 @@ export default function Categories() {
   const [showModal, setShowModal] = useState(false);
   
   // const API_BASE = 'http://127.0.0.1:8000';
-  const API_BASE = 'https://pharmatrack-1-ys8a.onrender.com/';
+  const API_BASE = 'https://pharmatrack-1-ys8a.onrender.com';
 
   useEffect(() => { 
     fetchCategories();

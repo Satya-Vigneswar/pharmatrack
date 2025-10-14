@@ -4,7 +4,7 @@ export default function AddProduct() {
   const [form,setForm] = useState({product:"",sellingPrice:"",margin:"",description:""});
   const [purchases,setPurchases] = useState([]);
   // const API_BASE = 'http://localhost:8000';
-  const API_BASE = 'https://pharmatrack-1-ys8a.onrender.com/';
+  const API_BASE = 'https://pharmatrack-1-ys8a.onrender.com';
   const Navigate = useNavigate();
 
 useEffect(()=>{

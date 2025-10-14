@@ -5,7 +5,7 @@ export default function Sales(){
 const [sales,setSales] = useState([]);
 const Navigate = useNavigate();
 // const API_BASE = 'http://localhost:8000';
-const API_BASE = 'https://pharmatrack-1-ys8a.onrender.com/';
+const API_BASE = 'https://pharmatrack-1-ys8a.onrender.com';
 
 useEffect(()=>{
    fetchSales();

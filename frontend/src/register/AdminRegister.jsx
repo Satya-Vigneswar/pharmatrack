@@ -6,7 +6,7 @@ export default function AdminRegister() {
   const [form, setForm] = useState({ username: "", email: "", password: "", confirm_password: "" });
   const navigate = useNavigate();
   // const API_BASE = 'http://127.0.0.1:8000';
-  const API_BASE = 'https://pharmatrack-1-ys8a.onrender.com/';
+  const API_BASE = 'https://pharmatrack-1-ys8a.onrender.com';
   
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
