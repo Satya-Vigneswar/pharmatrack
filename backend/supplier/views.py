@@ -9,5 +9,9 @@ class SupplierListCreateAPIView(generics.ListCreateAPIView):
     queryset = Supplier.objects.all().order_by('-id')
     serializer_class = SupplierSerializer
     permission_classes = [AllowAny]
+
+class SuppplierDetailAPIView(generics.DestroyAPIView):
+    queryset = Supplier.objects.all()
+    serializer_class = SupplierSerializer
     
  

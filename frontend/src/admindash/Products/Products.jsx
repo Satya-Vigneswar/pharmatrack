@@ -4,8 +4,8 @@ import { useEffect,useState } from "react";
 export default function Products() {
   const [products,setProducts] = useState([]);
   const Navigate = useNavigate();
-  // const API_BASE = 'http://localhost:8000';
-  const API_BASE = 'https://pharmatrack-1-ys8a.onrender.com';
+  const API_BASE = 'http://localhost:8000';
+  // const API_BASE = 'https://pharmatrack-1-ys8a.onrender.com';
 
 useEffect(()=>{
   fetchProducts();
@@ -19,6 +19,23 @@ async function fetchProducts(){
   }catch(err){
     console.log("error fetching products",err);
   }
+}
+
+async function handleDelete(id){
+    if(!window.confirm("Are you sure?")) return;
+    try{
+      const res = await fetch(`${API_BASE}/product/product/${id}/`,{method:"DELETE"});
+      if(res.ok){
+        await fetchProducts();
+        alert("Product Delteted")
+      }else{
+        alert("Failed to delete");
+      }
+    }catch(err){
+      console.log(err);
+      alert("unexpected error");
+
+    }
 }
 
   return(
@@ -56,7 +73,7 @@ async function fetchProducts(){
                   <td>{p.product_details.quantity}</td>
                   <td>{p.sellingPrice}</td>
                   <td>{p.product_details.expiryDate}</td>
-                  <td>Actions</td>
+                  <td><button key={p.id} onClick={()=>handleDelete(p.id)} className="btn btn-danger">Delete</button></td>
                 </tr>
               ))
             )}

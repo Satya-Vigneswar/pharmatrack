@@ -18,3 +18,7 @@ class PurchaseListCreateAPIView(generics.ListCreateAPIView):
     queryset = AddPurchase.objects.all().order_by('-id')    
     serializer_class = PurchaseSerializer
     permission_classes = [AllowAny]
+
+class PurchaseDetailAPIView(generics.DestroyAPIView):
+    queryset = AddPurchase.objects.all()
+    serializer_class = PurchaseSerializer

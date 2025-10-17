@@ -9,4 +9,8 @@ class ProductListCreateAPIView(generics.ListCreateAPIView):
     queryset = AddProduct.objects.all().order_by('-id')
     serializer_class = ProductSerializer
     permission_classes = [AllowAny]
+
+class ProductDestroyAPIView(generics.DestroyAPIView):
+    queryset = AddProduct.objects.all()
+    serializer_class = ProductSerializer
  

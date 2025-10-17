@@ -5,8 +5,8 @@ import { useNavigate } from "react-router-dom";
 export default function AdminRegister() {
   const [form, setForm] = useState({ username: "", email: "", password: "", confirm_password: "" });
   const navigate = useNavigate();
-  // const API_BASE = 'http://127.0.0.1:8000';
-  const API_BASE = 'https://pharmatrack-1-ys8a.onrender.com';
+  const API_BASE = 'http://127.0.0.1:8000';
+  // const API_BASE = 'https://pharmatrack-1-ys8a.onrender.com';
   
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
@@ -26,30 +26,7 @@ export default function AdminRegister() {
   };
 
   return (
-    // <section className="container py-5">
-    //    <div className="row align-items-center">
-    //       <div className="col-md-6 text-center mb-4 mb-4 md-0">
-    //         <img src="/images/pharmaregister.jpg" className="image-fluid rounded shadow"
-    //         style={{ maxHeight: "450px", objectFit: "cover" }}></img>
-    //       </div>
-    //       <div className="col-md-6">
-    //         <div className="card shadow p-4 border-0">
-    //           <form onSubmit={handleSubmit}>
-    //           <h2>Pharmacy System</h2>
-    //           <h4>Register as Sales Person</h4><br/>
-    //           <input type="text" name="username" placeholder="Full Name" onChange={handleChange} required /><br/><br/>
-    //           <input type="email" name="email" placeholder="Email" onChange={handleChange} required /><br/><br/>
-    //           <input type="password" name="password" placeholder="Password" onChange={handleChange} required /><br/><br/>
-    //           <input type="password" name="confirm_password" placeholder="Confirm Password" onChange={handleChange} required /><br/><br/>
-    //           <button type="submit"class="btn btn-danger">Register (SalesPerson)</button>
-    //           </form>
-    //           <p>Already have an account?<a href="/admin/login">Login</a></p>
-    //         </div>
-            
-    //       </div>
-    // </div>
-    // </section>
-    <div className="container py-5">
+<div className="container py-5">
   <div className="row align-items-center">
     {/* Left Side - Image */}
     <div className="col-md-6 text-center mb-4 mb-md-0">

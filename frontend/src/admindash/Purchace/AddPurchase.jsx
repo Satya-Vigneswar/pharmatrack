@@ -5,8 +5,8 @@ export default function AddPurchase() {
    const [categories, setCategories] = useState([]);
    const [form, setForm] = useState({ medicineName: "", category: "", supplier: "", costPrice: "", quantity: "", expiryDate: "" })
    const [image,setImage] = useState(null);
-   // const API_BASE = "http://localhost:8000";
-   const API_BASE = 'https://pharmatrack-1-ys8a.onrender.com';
+   const API_BASE = "http://localhost:8000";
+   // const API_BASE = 'https://pharmatrack-1-ys8a.onrender.com';
    const Navigate = useNavigate();  
 
 useEffect(()=>{
@@ -35,7 +35,7 @@ useEffect(()=>{
    }
 
    function handleChange(e) {
-      setForm({ ...form, [e.target.id]: e.target.value });
+      setForm({ ...form,[e.target.id]: e.target.value });
    }
 
   const handleImageChange = (e) => {

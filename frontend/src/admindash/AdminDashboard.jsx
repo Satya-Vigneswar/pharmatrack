@@ -10,6 +10,8 @@ import Sales from "./Sale/Sales";
 import AddSales from "./Sale/AddSale";
 import Supplier from "./Supplier/Supplier";
 import AddSupplier from "./Supplier/AddSupplier";
+import Users from "./Users/Users";
+import AddUser from "./Users/AddUser";
 import { NavLink } from "react-router-dom";
 
 export default function AdminDashboard() {
@@ -170,6 +172,19 @@ export default function AdminDashboard() {
                   </ul>
                 )}
               </li>
+
+              <li className="mb-2">
+                <NavLink
+                  to="/admin/dashboard/user"
+                  className={({ isActive }) =>
+                    `d-block py-2 px-3 rounded text-decoration-none fw-semibold ${isActive ? "bg-primary text-white" : "text-dark"
+                    }`
+                  }
+                >
+                  <i className="bi bi-people me-2"></i>Users
+                </NavLink>
+              </li>
+              
             </ul>
           </div>
 
@@ -216,6 +231,8 @@ export default function AdminDashboard() {
           <Route path="addsales" element={<AddSales/>}/>
           <Route path="supplier" element={<Supplier/>}/>
           <Route path="addsupplier" element={<AddSupplier/>}/>
+          <Route path="user" element={<Users/>}/>
+          <Route path="adduser" element={<AddUser/>}/>
         </Routes>
       </main>
     </div>

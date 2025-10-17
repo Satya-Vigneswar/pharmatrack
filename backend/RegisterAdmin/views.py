@@ -9,7 +9,7 @@ from rest_framework.response import Response
 from rest_framework import status
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from .serializers import  AdminRegisterSerializer, LoginSerializer #RegisterSerializer,UserSerializer
+from .serializers import  AdminRegisterSerializer, SalesPersonSerializer, LoginSerializer #RegisterSerializer,UserSerializer
 from django.contrib.auth import get_user_model
 
 #This is api endpoint returns JSON response with that text
@@ -30,6 +30,53 @@ class AdminRegisterView(generics.CreateAPIView):
     queryset = User.objects.all()
     serializer_class = AdminRegisterSerializer
     permission_classes = [AllowAny]
+
+class SalesPersonRegisterView(generics.CreateAPIView):
+    queryset = User.objects.all()
+    serializer_class = SalesPersonSerializer
+    permission_classes = [AllowAny]
+
+# views.py
+from django.contrib.auth.models import User
+from .models import Profile
+
+# @api_view(['POST'])
+# def upload_profile_picture(request):
+#     user = request.user  # assuming user is authenticated
+#     Profile = user.Profile
+#     Profile.profile_picture = request.FILES['profile_picture']
+#     Profile.save()
+#     return Response({"message": "Profile picture updated successfully"})
+
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+from django.contrib.auth.models import User
+
+@api_view(['POST'])
+def upload_profile_picture(request):
+    try:
+        user_id = request.POST.get('userId')
+        if not user_id:
+            return Response({"error": "Missing user ID"}, status=400)
+
+        file = request.FILES.get('profilePic')
+        if not file:
+            return Response({"error": "No file uploaded"}, status=400)
+
+        user = User.objects.get(pk=user_id)
+        Profile = user.profile  # assuming you have OneToOne Profile relation
+        Profile.profile_picture = file
+        Profile.save()
+
+        return Response({"message": "Profile picture updated successfully"}, status=200)
+    except User.DoesNotExist:
+        return Response({"error": "User not found"}, status=404)
+    except Exception as e:
+        print("🔥 Upload error:", e)
+        import traceback; traceback.print_exc()
+        return Response({"error": str(e)}, status=500)
+
+
 
 # Login
 class LoginView(APIView):
@@ -61,3 +108,19 @@ from .serializers import CustomTokenObtainPairSerializer
 
 class CustomTokenObtainPairView(TokenObtainPairView):
     serializer_class = CustomTokenObtainPairSerializer
+
+
+
+# views.py
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
+from .serializers import ProfileSerializer
+
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def get_my_profile(request):
+    profile, created = Profile.objects.get_or_create(user=request.user)
+    serializer = ProfileSerializer(profile)
+    return Response(serializer.data)
+

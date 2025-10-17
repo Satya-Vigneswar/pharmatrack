@@ -4,8 +4,8 @@ import { useNavigate } from "react-router-dom"
 export default function Sales(){
 const [sales,setSales] = useState([]);
 const Navigate = useNavigate();
-// const API_BASE = 'http://localhost:8000';
-const API_BASE = 'https://pharmatrack-1-ys8a.onrender.com';
+const API_BASE = 'http://localhost:8000';
+// const API_BASE = 'https://pharmatrack-1-ys8a.onrender.com';
 
 useEffect(()=>{
    fetchSales();
@@ -18,6 +18,22 @@ async function fetchSales(){
       setSales(data);
     }catch(err){
       console.log('error fetching sales',err);
+    }
+}
+
+async function handleDelete(id){
+    if(!window.confirm("Are you sure?")) return;
+    try{
+      const res = await fetch(`${API_BASE}/sales/sales/${id}/`,{method:"DELETE"});
+      if(res.ok){
+        await fetchSales();
+        alert("sale deleted");
+      }else{
+        alert("Failed to delete");
+      }
+    }catch(err){
+      console.log(err);
+      alert("unexpected error");
     }
 }
 
@@ -52,7 +68,7 @@ async function fetchSales(){
                                     <td>{s.quantity}</td>
                                     <td>{s.TotalPrice}</td>
                                     <td>{s.created_at}</td>
-                                    <td>Actions</td>
+                                    <td><button key={s.id} onClick={()=>handleDelete(s.id)} className="btn btn-danger">Delete</button></td>
                                 </tr>
                             ))
                           )}

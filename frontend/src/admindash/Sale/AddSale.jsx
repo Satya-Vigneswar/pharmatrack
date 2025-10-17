@@ -6,8 +6,8 @@ export default function AddSales() {
     const [TotalPrice, setTotalPrice] = useState('');
     const [products, setProducts] = useState([]);
     const [sellingPrice, setSellingPrice] = useState(0);
-    // const API_BASE = 'http://localhost:8000';
-    const API_BASE = 'https://pharmatrack-1-ys8a.onrender.com';
+    const API_BASE = 'http://localhost:8000';
+    // const API_BASE = 'https://pharmatrack-1-ys8a.onrender.com';
     const Navigate = useNavigate();
 
     useEffect(() => {
