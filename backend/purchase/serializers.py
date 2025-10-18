@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Category , AddPurchase
+from .models import Category ,AddPurchase
 
 class CategorySerializer(serializers.ModelSerializer):
     class Meta:

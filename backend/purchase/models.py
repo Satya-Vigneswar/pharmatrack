@@ -14,8 +14,10 @@ class AddPurchase(models.Model):
     supplier = models.ForeignKey('supplier.Supplier',on_delete=models.CASCADE,related_name='purchases')
     costPrice = models.IntegerField(blank=False)
     quantity = models.IntegerField(blank=False)
-    expiryDate = models.DateField(auto_now_add=True)
+    expiryDate = models.DateField()
     medicineImage = models.ImageField(upload_to="images/",null=True,blank=True)
+    created_at = models.DateField(auto_now_add=True)
+
 
     def __str__(self):
         return f"{self.medicineName}"

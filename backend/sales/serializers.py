@@ -9,3 +9,4 @@ class SaleSerializer(serializers.ModelSerializer):
     class Meta:
         model = AddSale
         fields = ('id', 'product', 'product_name', 'quantity', 'TotalPrice', 'created_at', 'product_price')
+

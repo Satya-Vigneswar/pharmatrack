@@ -53,26 +53,26 @@ class SalesPersonSerializer(serializers.ModelSerializer):
 from rest_framework import serializers
 from .models import Profile
 
-# serializers.py
-from rest_framework import serializers
-from .models import Profile
-
 class ProfileSerializer(serializers.ModelSerializer):
     username = serializers.CharField(source='user.username', read_only=True)
 
     class Meta:
         model = Profile
         fields = ['profile_picture', 'username']
+        
+    def to_representation(self, instance):
+        data = super().to_representation(instance)
+        if instance.profile_picture:
+            data['profile_picture'] = instance.profile_picture.url
+        return data
 
 class LoginSerializer(serializers.Serializer):
     email = serializers.EmailField()
     password = serializers.CharField(write_only=True)
-    login_type = serializers.ChoiceField(choices=['user', 'admin'])  # NEW
 
     def validate(self, attrs):
         email = attrs.get('email')
         password = attrs.get('password')
-        login_type = attrs.get('login_type')
 
         if not (email and password):
             raise serializers.ValidationError("Must include 'email' and 'password'.")
@@ -88,31 +88,55 @@ class LoginSerializer(serializers.Serializer):
         if not user.is_active:
             raise serializers.ValidationError("User account is disabled.")
 
-        # ✅ Restrict access based on login type
-        # if login_type == 'admin' and not user.is_staff:
-        #     raise serializers.ValidationError("You are not allowed to login as admin.")
-        # if login_type == 'user' and user.is_staff:
-        #     raise serializers.ValidationError("Admins cannot login through user portal.")
-
-        if login_type == 'admin':
-            if not user.is_superuser:
-                raise serializers.ValidationError("You are not allowed to login as admin.")
-
-        elif login_type == 'user':
-            if user.is_staff:
-                raise serializers.ValidationError("Staff cannot login through user portal.")
-
-        elif login_type == 'salesperson':
-            if not user.is_staff or user.is_superuser:
-                raise serializers.ValidationError("Only sales staff can login through salesperson portal.")
-
+        # ✅ Determine role automatically
+        if user.is_superuser:
+            role = "admin"
+        elif user.is_staff:
+            role = "sales"
         else:
-            raise serializers.ValidationError("Invalid login type.")
-
+            role = "user"
 
         attrs['user'] = user
+        attrs['role'] = role
         return attrs
     
+class UsersSerializer(serializers.ModelSerializer):
+    role = serializers.SerializerMethodField()
+    profile_pic = serializers.SerializerMethodField()
+    date_joined = serializers.SerializerMethodField()
+    class Meta:
+        model = User
+        fields = ('id','username','email','date_joined','role','profile_pic')
+
+    def get_role(self,obj):
+            if obj.is_superuser:
+                return "admin"
+            elif obj.is_staff:
+                return "sales"
+            else:
+                return "user"
+        
+    def get_profile_pic(self, obj):
+        # Access related Profile model (created via signal)
+            try:
+                request = self.context.get('request')  # to build absolute URL
+                profile = obj.profile  # OneToOne relation
+                if profile.profile_picture:
+                    photo_url = profile.profile_picture.url
+                    # Make it absolute (optional)
+                    if request is not None:
+                        return request.build_absolute_uri(photo_url)
+                    return photo_url
+            except Profile.DoesNotExist:
+                return None
+            return None
+    
+    def get_date_joined(self, obj):
+        return obj.date_joined.date()  # shows only YYYY-MM-DD
+
+
+            
+        
 from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
 
 class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):

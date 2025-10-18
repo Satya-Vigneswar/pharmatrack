@@ -1,7 +1,9 @@
 from django.urls import path
-from .views import SaleListCreateAPIView,SaleDetailAPIView
+from .views import SaleListCreateAPIView,SaleDetailAPIView, sales_list,TodaySalesAPIView
 
 urlpatterns = [
     path('sales/',SaleListCreateAPIView.as_view(),name='sale-list'),
     path('sales/<int:pk>/',SaleDetailAPIView.as_view(),name='sale-detail'),
+    path('sales/sales-list/',sales_list,name='sales-list'),
+    path('sales/today-sales/',TodaySalesAPIView.as_view(),name='today-sales'),
 ]

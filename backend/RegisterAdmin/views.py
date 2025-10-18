@@ -9,7 +9,7 @@ from rest_framework.response import Response
 from rest_framework import status
 from rest_framework_simplejwt.tokens import RefreshToken
 
-from .serializers import  AdminRegisterSerializer, SalesPersonSerializer, LoginSerializer #RegisterSerializer,UserSerializer
+from .serializers import  AdminRegisterSerializer, SalesPersonSerializer, LoginSerializer,UsersSerializer #RegisterSerializer,UserSerializer
 from django.contrib.auth import get_user_model
 
 #This is api endpoint returns JSON response with that text
@@ -86,15 +86,27 @@ class LoginView(APIView):
         serializer = LoginSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
         user = serializer.validated_data['user']
+        role = serializer.validated_data['role']
 
         refresh = RefreshToken.for_user(user)
+
         return Response({
             "refresh": str(refresh),
             "access": str(refresh.access_token),
-            # "user": UserSerializer(user).data
+            "role": role
         }, status=status.HTTP_200_OK)
-
 from rest_framework.permissions import IsAuthenticated
+
+class ListUsers(generics.ListAPIView):
+   queryset = User.objects.all().order_by('-id')
+   serializer_class = UsersSerializer
+   permission_classes = [AllowAny]
+
+   def get_serializer_context(self):
+            context = super().get_serializer_context()
+            context['request'] = self.request  # 👈 required for full image URL
+            return context
+    
 
 class MeView(APIView):
     permission_classes = [IsAuthenticated]
@@ -120,7 +132,19 @@ from .serializers import ProfileSerializer
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
 def get_my_profile(request):
-    profile, created = Profile.objects.get_or_create(user=request.user)
-    serializer = ProfileSerializer(profile)
-    return Response(serializer.data)
+    try:
+        print("User:", request.user)  # Debug log
+        profile, created = Profile.objects.get_or_create(user=request.user)
+        print("Profile:", profile)  # Debug log
+        serializer = ProfileSerializer(profile)
+        print("Serialized data:", serializer.data)  # Debug log
+        return Response(serializer.data)
+    except Exception as e:
+        print("Error in get_my_profile:", str(e))  # Print the actual error
+        import traceback
+        traceback.print_exc()  # Print full traceback
+        return Response(
+            {"error": "Internal server error", "detail": str(e)},
+            status=500
+        )
 

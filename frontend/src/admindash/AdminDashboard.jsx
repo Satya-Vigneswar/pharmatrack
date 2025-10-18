@@ -12,6 +12,8 @@ import Supplier from "./Supplier/Supplier";
 import AddSupplier from "./Supplier/AddSupplier";
 import Users from "./Users/Users";
 import AddUser from "./Users/AddUser";
+import SaleReport from "./Reports/SaleReport";
+import PurchaseReport from "./Reports/PurchaseReport";
 import { NavLink } from "react-router-dom";
 
 export default function AdminDashboard() {
@@ -22,6 +24,7 @@ export default function AdminDashboard() {
   const [openProduct,setOpenProduct] = useState(false);
   const [openSales,setOpenSales] = useState(false);
   const [openSupplier,setOpenSupplier] = useState(false);
+  const [openReport,setOpenReport] = useState(false);
 
   // <h1>Welcome Admin Dashboard</h1>
   // {user && <p>Logged in as: {user.email}</p>}
@@ -173,6 +176,20 @@ export default function AdminDashboard() {
                 )}
               </li>
 
+              <li className="mb-3">
+                <div className="nav-item p-2 fw-semibold text-dark d-flex align-items-center cursor-pointer" onClick={()=>setOpenReport(!openReport)} style={{cursor:"pointer"}}>
+                  <i className="bi bi-bar-chart me-1"></i>Reports<i className={`bi ms-auto ${openReport?"bi-chevron-up":"bi-chevron-down"}`}></i>
+                </div>
+                {openReport &&(
+                  <ul className="list-unstyled ms-4 mt-2">
+                    <li><NavLink to="/admin/dashboard/salereport"
+                    className={({isActive})=>`nav-item d-block rounded text-decoration-none text-dark ps-1 py-1 mb-1 ${isActive?"bg-primary text-white":"text-dark"}`}>Sales Report</NavLink></li>
+                    <li><NavLink to="/admin/dashboard/purchasereport"
+                    className={({isActive})=>`nav-item d-block rounded text-decoration-none text-dark ps-1 py-1 ${isActive?"bg-primary text-white":"text-dark"}`}>Purchase Report</NavLink></li>
+                  </ul>
+                )}
+              </li>
+
               <li className="mb-2">
                 <NavLink
                   to="/admin/dashboard/user"
@@ -233,6 +250,8 @@ export default function AdminDashboard() {
           <Route path="addsupplier" element={<AddSupplier/>}/>
           <Route path="user" element={<Users/>}/>
           <Route path="adduser" element={<AddUser/>}/>
+          <Route path="salereport" element={<SaleReport/>} />
+          <Route path="purchasereport" element={<PurchaseReport/>}/>
         </Routes>
       </main>
     </div>
