@@ -55,10 +55,35 @@ from .models import Profile
 
 class ProfileSerializer(serializers.ModelSerializer):
     username = serializers.CharField(source='user.username', read_only=True)
+    email = serializers.EmailField(source="user.email",read_only=True)
+    role = serializers.SerializerMethodField()
+    is_superuser = serializers.SerializerMethodField()
+    is_staff = serializers.SerializerMethodField()
 
     class Meta:
         model = Profile
-        fields = ['profile_picture', 'username']
+        fields = ['profile_picture', 'username','email','role','is_superuser','is_staff']
+
+    def get_role(self,obj):
+            user = obj.user
+            if user.is_superuser:
+                return "Super-admin"
+            elif user.is_staff:
+                return "Sales-person"
+            else:
+                return "User"
+    def get_is_superuser(self,obj):
+            user = obj.user
+            if user.is_superuser:
+                return True
+            else:
+                return False
+    def get_is_staff(self,obj):
+            user = obj.user
+            if user.is_staff:
+                return True
+            else:
+                return False
         
     def to_representation(self, instance):
         data = super().to_representation(instance)

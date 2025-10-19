@@ -8,7 +8,7 @@ export default function Users(){
     
 useEffect(()=>{
     fetchUsers();
-})
+},[])
 
 async function fetchUsers() {
     try{

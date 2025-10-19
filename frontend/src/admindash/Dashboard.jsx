@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { fetchWithAuth } from "../services/api";
 
 export default function Dashboard() {
 
@@ -6,6 +7,7 @@ export default function Dashboard() {
   const [users, setUsers] = useState([]);
   const [category, setCategories] = useState([]);
   const [todaySales, setTodaySales] = useState({});
+  const [sales,setSales] = useState([]);
   const [expires, setExpires] = useState({});
   const [profile, setProfile] = useState(null);
   const API_BASE = `http://127.0.0.1:8000`;
@@ -17,7 +19,9 @@ export default function Dashboard() {
     fetchCategories();
     fetchExpires();
     fetchUsers1();
+    fetchTodaySales();
     fetchSales();
+
   }, [])
 
   async function fetchCategories() {
@@ -65,7 +69,7 @@ export default function Dashboard() {
     }
   }
 
-  async function fetchSales() {
+  async function fetchTodaySales() {
     try {
       const res = await fetch(`${API_BASE}/sales/sales/today-sales/`);
       const data = await res.json();
@@ -75,26 +79,52 @@ export default function Dashboard() {
     }
   }
 
-  const fetchProfile = async () => {
-    try {
-      const token = localStorage.getItem("access"); // Using correct token key
-      const res = await fetch(`${API_BASE}/RegisterAdmin/my-profile/`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      });
+  // const fetchProfile = async () => {
+  //   try {
+  //     const token = localStorage.getItem("access"); // Using correct token key
+  //     const res = await fetch(`${API_BASE}/RegisterAdmin/my-profile/`, {
+  //       headers: {
+  //         Authorization: `Bearer ${token}`,
+  //       },
+  //     });
 
-      if (res.ok) {
-        const data = await res.json();
-        console.log('Profile data received:', data);
-        setProfile(data);
-      } else {
-        console.error('Failed to fetch profile:', res.status);
-      }
-    } catch (err) {
-      console.error('Error fetching profile:', err);
+  //     if (res.ok) {
+  //       const data = await res.json();
+  //       console.log('Profile data received:', data);
+  //       setProfile(data);
+  //     } else {
+  //       console.error('Failed to fetch profile:', res.status);
+  //     }
+  //   } catch (err) {
+  //     console.error('Error fetching profile:', err);
+  //   }
+  // };
+
+  const fetchProfile = async () => {
+  try {
+    const res = await fetchWithAuth(`${API_BASE}/RegisterAdmin/my-profile/`);
+
+    if (res && res.ok) {
+      const data = await res.json();
+      setProfile(data);
+    } else {
+      console.error("Failed to fetch profile");
     }
-  };
+  } catch (err) {
+    console.error("Error fetching profile:", err);
+  }
+  }
+  
+  async function fetchSales(){
+    try{
+      const res = await fetch(`${API_BASE}/sales/sales/`);
+      const data = await res.json();
+      setSales(data);
+    }catch(err){
+      console.log('error fetching sales',err);
+    }
+  }
+
 
   return (
     <div>
@@ -137,29 +167,37 @@ export default function Dashboard() {
       </section>
 
       <section className="row align-items-center gap-3 p-3">
-        <div className="col-12 col-md-12 col-lg-8">
-          <table className="table table-success table-striped">
-            <thead>
-              <tr>
-                <th>Medicine</th>
-                <th>Quality</th>
-                <th>Total Price</th>
-                <th>Date</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>0</td>
-                <td>0</td>
-                <td>0</td>
-                <td>0</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div className="col-12 col-md-12 col-lg-3">
+         <div>
+                <table className="table table-success table-striped">
+                    <thead>
+                        <tr>
+                            <td>Medicine Name</td>
+                            <td>Quantity</td>
+                            <td>Total Price</td>
+                            <td>Date</td>
+                        </tr>
+                    </thead>
+                    <tbody>
+                          {sales.length === 0?(
+                            <tr>
+                                <td colSpan={5}>No Sales</td>
+                            </tr>
+                          ):(
+                            sales.map((s,i)=>(
+                                <tr key={s.id}>
+                                    <td>{s.product_name}</td>
+                                    <td>{s.quantity}</td>
+                                    <td>{s.TotalPrice}</td>
+                                    <td>{s.created_at}</td>
+                                </tr>
+                            ))
+                          )}
+                    </tbody>
+                </table>
+            </div>
+        {/* <div className="col-12 col-md-6">
           <img src="/images/pharmaregister.jpg" style={{ width: "320px", height: "300px" }}></img>
-        </div>
+        </div> */}
       </section>
 
 

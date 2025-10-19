@@ -95,6 +95,7 @@ class LoginView(APIView):
             "access": str(refresh.access_token),
             "role": role
         }, status=status.HTTP_200_OK)
+
 from rest_framework.permissions import IsAuthenticated
 
 class ListUsers(generics.ListAPIView):

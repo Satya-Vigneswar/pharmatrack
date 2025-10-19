@@ -13,6 +13,7 @@ urlpatterns = [
     path('register/upload-profile-pic/', upload_profile_picture, name='upload-profile-pic'),
     path('my-profile/', get_my_profile, name='my-profile'),
     path('login/', LoginView.as_view(), name='login'),
+    path('token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     path('me/', MeView.as_view(), name='me'),
 ] 
 
