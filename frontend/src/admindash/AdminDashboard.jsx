@@ -6,7 +6,7 @@ import Purchase from "./Purchace/Purchase";
 import AddPurchase from "./Purchace/AddPurchase";
 import Products from "./Products/Products";
 import AddProduct from "./Products/AddProduct";
-import Sales from "./Sale/Sales";
+import Sales from "./Sale/Sales"; 
 import AddSales from "./Sale/AddSale";
 import Supplier from "./Supplier/Supplier";
 import AddSupplier from "./Supplier/AddSupplier";

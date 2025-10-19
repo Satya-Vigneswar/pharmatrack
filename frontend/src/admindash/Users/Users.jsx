@@ -29,8 +29,8 @@ async function fetchUsers() {
             </nav>
             <p>Dashboard / Users</p>
 
-            <div className="overflow-x-auto w-full">
-                <table className="table table-success table-striped">
+            <div className="card bg-light overflow-x-auto w-full">
+                <table className="table table-striped">
                     <thead>
                         <tr>
                             <td>Name</td>
@@ -52,7 +52,7 @@ async function fetchUsers() {
                                     <td>{u.username}</td>
                                     <td>{u.email}</td>
                                     <td>{u.role}</td>
-                                    <td><img src={`${u.profile_pic}`} style={{width:30}}/></td>
+                                    <td><img src={`${u.profile_pic}`} style={{width:"35px",height:"35px",borderRadius:"50%"}}/></td>
                                     <td>{u.date_joined}</td>
                                     <td>Actions</td>
                                 </tr>

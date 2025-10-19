@@ -4,11 +4,11 @@ export default function Categories() {
   const [form, setForm] = useState({ category: "" });
   const [categories, setCategories] = useState([]);
   const [showModal, setShowModal] = useState(false);
-  
+
   const API_BASE = 'http://127.0.0.1:8000';
   // const API_BASE = 'https://pharmatrack-1-ys8a.onrender.com';
 
-  useEffect(() => { 
+  useEffect(() => {
     fetchCategories();
   }, []);
 
@@ -22,7 +22,7 @@ export default function Categories() {
       console.error("Error fetching categories:", err);
     }
   }
- 
+
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value });
   }
@@ -48,23 +48,23 @@ export default function Categories() {
       alert("Error adding category");
     }
   }
-  
-  async function handleDelete(id){
-    if(!window.confirm("Are you sure?")) return;
-    try{
-      const res = await fetch(`${API_BASE}/purchase/category/${id}/`,{method : "DELETE"});
-      if(res.ok){
+
+  async function handleDelete(id) {
+    if (!window.confirm("Are you sure?")) return;
+    try {
+      const res = await fetch(`${API_BASE}/purchase/category/${id}/`, { method: "DELETE" });
+      if (res.ok) {
         await fetchCategories();
         alert("user deleted");
-      }else{
+      } else {
         alert("Failed to delete");
       }
-    }catch(err){
+    } catch (err) {
       console.error(err);
       alert("Unexpected error");
-     }
     }
-  
+  }
+
 
   return (
     <div style={{ padding: 20 }}>
@@ -88,7 +88,7 @@ export default function Categories() {
                 name="category"
                 type="text"
                 value={form.category}
-                onChange={handleChange} 
+                onChange={handleChange}
                 placeholder="Enter category name..."
                 className="form-control mb-4 border-2 border-gray-200 focus:border-success focus:ring-0 rounded-lg px-3 py-2 transition duration-200"
                 required
@@ -116,32 +116,34 @@ export default function Categories() {
 
       <small>Dashboard / Categories</small>
 
-      <table className="table table-success table-striped mt-3 text-center">
-        <thead>
-          <tr>
-            <th>S.NO</th>
-            <th>Category Name</th>
-            <th>Created Date</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          {categories.length === 0 ? (
+      <div className="mt-3 overflow-x-auto">
+        <table className="table table-hover table-success table-striped mt-3 align-middle">
+          <thead>
             <tr>
-              <td colSpan={4}>No Categories</td>
+              <th>S.NO</th>
+              <th>Category Name</th>
+              <th>Created Date</th>
+              <th>Actions</th>
             </tr>
-          ) : (
-            categories.map((c, i) => (
-              <tr key={c.id}>
-                <td>{i + 1}</td>
-                <td>{c.category}</td>
-                <td>{new Date(c.created_at).toLocaleDateString()}</td>
-                <td><button key={c.id} onClick={()=> handleDelete(c.id)} className="btn btn-danger">Delete</button></td>
+          </thead>
+          <tbody>
+            {categories.length === 0 ? (
+              <tr>
+                <td colSpan={4}>No Categories</td>
               </tr>
-            ))
-          )}
-        </tbody>
-      </table>
+            ) : (
+              categories.map((c, i) => (
+                <tr key={c.id}>
+                  <td>{i + 1}</td>
+                  <td>{c.category}</td>
+                  <td>{new Date(c.created_at).toLocaleDateString()}</td>
+                  <td><button key={c.id} onClick={() => handleDelete(c.id)} className="btn btn-danger">Delete</button></td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

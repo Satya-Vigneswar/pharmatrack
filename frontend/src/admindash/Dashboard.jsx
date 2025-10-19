@@ -114,7 +114,7 @@ export default function Dashboard() {
     console.error("Error fetching profile:", err);
   }
   }
-  
+
   async function fetchSales(){
     try{
       const res = await fetch(`${API_BASE}/sales/sales/`);
@@ -167,7 +167,7 @@ export default function Dashboard() {
       </section>
 
       <section className="row align-items-center gap-3 p-3">
-         <div>
+         <div className="overflow-x-auto">
                 <table className="table table-success table-striped">
                     <thead>
                         <tr>
@@ -201,11 +201,11 @@ export default function Dashboard() {
       </section>
 
 
-      {profile?.profile_picture ? (
+      {/* {profile?.profile_picture ? (
         <img src={`${API_BASE}${profile.profile_picture}`} alt="Profile" width="150" />
       ) : (
         <p>No profile picture</p>
-      )}
+      )} */}
 
 
     </div>
