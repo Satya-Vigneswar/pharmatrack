@@ -30,8 +30,9 @@ export default function AdminDashboard() {
   const [openReport, setOpenReport] = useState(false);
   const [profile, setProfile] = useState(null);
   const [openProfile, setOpenProfie] = useState(false);
-  const API_BASE = `http://127.0.0.1:8000`;
+  // const API_BASE = `http://127.0.0.1:8000`;
   // const API_BASE = 'https://pharmatrack-1-ys8a.onrender.com';
+  const API_BASE = 'https://pharmatrack-2-j2ek.onrender.com';
 
   // <h1>Welcome Admin Dashboard</h1>
   // {user && <p>Logged in as: {user.email}</p>}
@@ -426,7 +427,7 @@ const fetchProfile = async () => {
                 </NavLink>
               </li>
 
-              <li className="mb-2">
+              {/* <li className="mb-2">
                 <NavLink
                   to="/admin/dashboard/settings"
                   className={({ isActive }) =>
@@ -436,7 +437,7 @@ const fetchProfile = async () => {
                 >
                   <i className="bi bi-gear me-1"></i>Settings
                 </NavLink>
-              </li>
+              </li> */}
 
 
 

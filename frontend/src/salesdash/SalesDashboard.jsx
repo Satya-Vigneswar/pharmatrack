@@ -17,8 +17,9 @@ export default function SalesDashboard() {
   const [openSales, setOpenSales] = useState(false);
   const [profile, setProfile] = useState(null);
   const [openProfile, setOpenProfie] = useState(false);
-  const API_BASE = `http://127.0.0.1:8000`;
+  // const API_BASE = `http://127.0.0.1:8000`;
   // const API_BASE = 'https://pharmatrack-1-ys8a.onrender.com';
+  const API_BASE = 'https://pharmatrack-2-j2ek.onrender.com';
 
   // <h1>Welcome Admin Dashboard</h1>
   // {user && <p>Logged in as: {user.email}</p>}

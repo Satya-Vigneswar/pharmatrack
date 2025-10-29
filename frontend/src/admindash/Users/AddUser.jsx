@@ -10,7 +10,9 @@ export default function AddUser() {
     // default image served from public/images folder (place your default image there)
     const [defaultImage,setDefaultImage] = useState('');
     const navigate = useNavigate();
-    const API_BASE = 'http://127.0.0.1:8000';
+    // const API_BASE = 'http://127.0.0.1:8000';
+    // const API_BASE = 'https://pharmatrack-1-ys8a.onrender.com';
+  const API_BASE = 'https://pharmatrack-2-j2ek.onrender.com';
 
    function handleChange(e) {
       setForm({ ...form,[e.target.id]: e.target.value });

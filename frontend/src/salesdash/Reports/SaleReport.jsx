@@ -10,7 +10,10 @@ export default function SaleReport() {
     const [fromDate,setFromDate] = useState("");
     const [toDate,setToDate] = useState("");
     const [salesData,setSalesData] = useState([]);
-    const API_BASE = 'http://127.0.0.1:8000';
+    // const API_BASE = 'http://127.0.0.1:8000';
+    // const API_BASE = 'https://pharmatrack-1-ys8a.onrender.com';
+    const API_BASE = 'https://pharmatrack-2-j2ek.onrender.com';
+
 
 
 

@@ -10,8 +10,9 @@ export default function Categories() {
   const [entriesPerPage, setEntriesPerPage] = useState(5);
   const [currentPage, setCurrentPage] = useState(1);
 
-  const API_BASE = "http://127.0.0.1:8000";
+  // const API_BASE = "http://127.0.0.1:8000";
   // const API_BASE = 'https://pharmatrack-1-ys8a.onrender.com';
+  const API_BASE = 'https://pharmatrack-2-j2ek.onrender.com';
 
   useEffect(() => {
     fetchCategories();

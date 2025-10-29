@@ -4,8 +4,10 @@ import { useNavigate } from "react-router-dom"
 export default function Purchase() {
 const [purchases,setPurchases] = useState([]);
 const navigate = useNavigate();
-const API_BASE = "http://localhost:8000";
+// const API_BASE = "http://localhost:8000";
 // const API_BASE = 'https://pharmatrack-1-ys8a.onrender.com';
+const API_BASE = 'https://pharmatrack-2-j2ek.onrender.com';
+
 
 useEffect(()=>{
   fetchPurchases();
