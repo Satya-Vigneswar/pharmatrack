@@ -33,12 +33,12 @@ async function fetchUsers() {
                 <table className="table table-striped">
                     <thead>
                         <tr>
-                            <td>Name</td>
-                            <td>Email</td>
-                            <td>Role</td>
-                            <td>Avatar</td>
-                            <td>Created date</td>
-                            <td>Actions</td>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Avatar</th>
+                            <th>Created date</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody>

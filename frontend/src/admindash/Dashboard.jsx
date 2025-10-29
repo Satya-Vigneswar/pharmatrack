@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { fetchWithAuth } from "../services/api";
+import SalesPerformanceGraph from "./Sale/SalesPerformanceGraph";
 
 export default function Dashboard() {
 
@@ -165,16 +166,21 @@ export default function Dashboard() {
           <h5 className="mt-2">System Users</h5>
         </div>
       </section>
+      <div className="container mt-4">
+         <SalesPerformanceGraph/>
+      </div>
 
+      
       <section className="row align-items-center gap-3 p-3">
-         <div className="overflow-x-auto">
-                <table className="table table-success table-striped">
+         <div className=" card p-3 mt-3 shadow-sm overflow-x-auto">
+          <h4 className="text-center fw-bold fs-4">Total Sales</h4>
+                <table className="table table-light table-hover table-striped">
                     <thead>
                         <tr>
-                            <td>Medicine Name</td>
-                            <td>Quantity</td>
-                            <td>Total Price</td>
-                            <td>Date</td>
+                            <th>Medicine Name</th>
+                            <th>Quantity</th>
+                            <th>Total Price</th>
+                            <th>Date</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -206,7 +212,7 @@ export default function Dashboard() {
       ) : (
         <p>No profile picture</p>
       )} */}
-
+      
 
     </div>
   );

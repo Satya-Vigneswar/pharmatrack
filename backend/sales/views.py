@@ -57,3 +57,28 @@ class TodaySalesAPIView(APIView):
         )['total'] or 0
         return Response({'total_sales': total_sales})
 
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework import status
+from django.db.models import Sum
+from datetime import date, timedelta
+from .models import AddSale
+from .serializers import SalesSummarySerializer
+
+class SalesLast30DaysView(APIView):
+    def get(self, request):
+        today = date.today()
+        start_date = today - timedelta(days=30)
+
+        # Aggregate total sales per day
+        sales_data = (
+            AddSale.objects
+            .filter(created_at__range=[start_date, today])
+            .values('created_at')
+            .annotate(total_sales=Sum('TotalPrice'))
+            .order_by('created_at')
+        )
+
+        serializer = SalesSummarySerializer(sales_data, many=True)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+

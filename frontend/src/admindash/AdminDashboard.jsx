@@ -193,6 +193,9 @@ const fetchProfile = async () => {
             ☰
           </button>
         </div>
+        <div>
+          
+        </div>
 
         <div className="ms-auto d-flex align-items-center gap-2 position-relative">
           {/* Profile Icon */}

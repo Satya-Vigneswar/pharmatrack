@@ -135,11 +135,11 @@ class UsersSerializer(serializers.ModelSerializer):
 
     def get_role(self,obj):
             if obj.is_superuser:
-                return "admin"
+                return "Super-Admin"
             elif obj.is_staff:
-                return "sales"
+                return "Sales-Person"
             else:
-                return "user"
+                return "System-User"
         
     def get_profile_pic(self, obj):
         # Access related Profile model (created via signal)

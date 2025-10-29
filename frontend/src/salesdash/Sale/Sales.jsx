@@ -45,15 +45,15 @@ async function handleDelete(id){
             </nav>
             <p>Dashboard / Sales</p>
 
-            <div>
+            <div className="overflow-x-auto">
                 <table className="table table-success table-striped">
                     <thead>
                         <tr>
-                            <td>Medicine Name</td>
-                            <td>Quantity</td>
-                            <td>Total Price</td>
-                            <td>Date</td>
-                            <td>Actions</td>
+                            <th>Medicine Name</th>
+                            <th>Quantity</th>
+                            <th>Total Price</th>
+                            <th>Date</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
                     <tbody>

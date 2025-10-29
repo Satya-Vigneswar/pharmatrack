@@ -10,3 +10,6 @@ class SaleSerializer(serializers.ModelSerializer):
         model = AddSale
         fields = ('id', 'product', 'product_name', 'quantity', 'TotalPrice', 'created_at', 'product_price')
 
+class SalesSummarySerializer(serializers.Serializer):
+    created_at = serializers.DateField()
+    total_sales = serializers.IntegerField()
