@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-ryhwpa%mf6jopm0n&e!=sb96f2n#*7y6p2a7961okkc@bx-gb7
 DEBUG = True
 
 # ALLOWED_HOSTS = []
-ALLOWED_HOSTS = ['pharmatrack-1-ys8a.onrender.com', 'localhost', '127.0.0.1']
+ALLOWED_HOSTS = ['pharmatrack-1-ys8a.onrender.com','.onrender.com', 'localhost', '127.0.0.1']
 
 
 # Application definition
